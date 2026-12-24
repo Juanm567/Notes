@@ -40,6 +40,30 @@ MongoDB stores BSON documents (similar to JSON). Collections group related docum
 
 Replace uppercase placeholders with your own values.
 
+## Enter MongoDB Shell — run in PowerShell
+
+**MongoDB Atlas (cloud):**
+
+```powershell
+mongosh "mongodb+srv://CLUSTER_HOST/" --username USER
+```
+
+Get the exact command from Atlas → Connect → Shell. Replace `CLUSTER_HOST` and `USER` with your cluster hostname and database username. Enter your password when prompted.
+
+**Local MongoDB (server must be running):**
+
+```powershell
+mongosh
+```
+
+**Alternative using Atlas CLI:**
+
+```powershell
+atlas clusters connect CLUSTER --connectWith mongosh --username USER
+```
+
+If PowerShell cannot find `mongosh`, install MongoDB Shell and add it to PATH. Once connected, run `show dbs` to list databases or `exit` to return to PowerShell.
+
 ## MongoDB Shell — run at the `mongosh` prompt
 
 | Command | When to use |
