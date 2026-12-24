@@ -64,6 +64,21 @@ atlas clusters connect CLUSTER --connectWith mongosh --username USER
 
 If PowerShell cannot find `mongosh`, install MongoDB Shell and add it to PATH. Once connected, run `show dbs` to list databases or `exit` to return to PowerShell.
 
+### Find your Atlas cluster hostname in PowerShell
+
+```powershell
+# List cluster names
+atlas clusters list
+
+# View full cluster details (default output may only show a summary)
+atlas clusters describe CLUSTER --output json
+
+# Extract only the SRV connection URI
+(atlas clusters describe CLUSTER --output json | ConvertFrom-Json).connectionStrings.standardSrv
+```
+
+Replace `CLUSTER` with your cluster name. Example output: `mongodb+srv://cluster0.abc123.mongodb.net`. The hostname is `cluster0.abc123.mongodb.net`, not just `cluster0`. Use the returned URI directly with `mongosh` and `--username USER`. Atlas → Connect → Shell also provides the full command.
+
 ## MongoDB Shell — run at the `mongosh` prompt
 
 | Command | When to use |
